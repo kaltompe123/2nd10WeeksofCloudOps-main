@@ -7,12 +7,13 @@ terraform {
   }
 
   backend "s3" {
-    bucket = "nareshawsdevvvv"
+    bucket = "new-terraform-state-bucket-2026-1"
     key    = "ec2/terraform.tfstate"
     region = "us-east-1"
+    use_lockfile = true 
   }
 
-  required_version = ">= 1.6.3"
+  required_version = ">= 1.10"
 }
 provider "aws" {
   region = "us-east-1"
