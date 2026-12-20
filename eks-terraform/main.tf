@@ -146,6 +146,11 @@ data "aws_security_group" "selected" {
     role_arn = aws_iam_role.master.arn
     version  = "1.34" 
 
+   access_config {
+    authentication_mode = "API_AND_CONFIG_MAP"
+    bootstrap_cluster_creator_admin_permissions = true
+  }
+
     vpc_config {
       subnet_ids = [data.aws_subnet.subnet-1.id, data.aws_subnet.subnet-2.id]
     }
@@ -167,7 +172,7 @@ data "aws_security_group" "selected" {
     subnet_ids      = [data.aws_subnet.subnet-1.id, data.aws_subnet.subnet-2.id]
     capacity_type   = "ON_DEMAND"
     disk_size       = 20
-    instance_types  = ["t2.micro"]
+    instance_types  = ["t2.medium"]
 
    
 
@@ -176,9 +181,9 @@ data "aws_security_group" "selected" {
     }
 
     scaling_config {
-      desired_size = 8
-      max_size     = 10   
-      min_size     = 1
+      desired_size = 2
+      max_size     = 5  
+      min_size     = 2
     }
 
     update_config {
