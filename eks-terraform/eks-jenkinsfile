@@ -1,12 +1,16 @@
 pipeline {
     agent any
     parameters {
-        string(name: 'ACTION', defaultValue: 'apply', description: 'Terraform action: apply or destroy')    
+        choice(
+            name: 'ACTION',
+            choices: ['apply', 'destroy'],
+            description: 'Terraform action'
+        )
     }
     stages {
         stage('Checkout from Git'){
             steps{
-                echo 'git checkout'
+              git branch: 'main', url: 'https://github.com/kaltompe123/2nd10WeeksofCloudOps-main.git'
             }
         }
         stage('Terraform version'){
@@ -17,7 +21,7 @@ pipeline {
         stage('Terraform init'){
              steps{
                  dir('eks-terraform') {
-                 sh 'terraform init --reconfigure'  
+                  sh 'terraform init '
                 }
              }
         }
@@ -35,12 +39,27 @@ pipeline {
                    }
              }
         }
-        stage('Terraform apply/destroy'){
-              steps{
-                  dir('eks-terraform') {
-                       sh "terraform ${params.ACTION} -auto-approve"
-                   }
-              }
-         }
+
+        stage('Manual Approval') {
+            steps {
+                input(
+                    message: "Please review the Terraform plan. Approve ${params.ACTION}?",
+                    ok: 'Approve',
+                    submitter: 'admin'
+                )
+            }
+        }        
+        
+        stage('Terraform apply/destroy') {
+            steps {
+                dir('eks-terraform') {
+                    script {
+                        if (params.ACTION == 'apply') {
+                            sh 'terraform apply -auto-approve '
+                        } 
+                    }
+                }
+            }
+        }
     }
 }
