@@ -144,7 +144,7 @@ data "aws_security_group" "selected" {
   resource "aws_eks_cluster" "eks" {
     name     = "project-eks"
     role_arn = aws_iam_role.master.arn
-    version  = "1.34" 
+    version  = "1.35" 
 
    access_config {
     authentication_mode = "API_AND_CONFIG_MAP"
