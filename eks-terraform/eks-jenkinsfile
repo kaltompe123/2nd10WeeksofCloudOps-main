@@ -35,12 +35,6 @@ pipeline {
                    }
              }
         }
-#        stage('Terraform apply/destroy'){
-#              steps{
-#                  dir('eks-terraform') {
-#                       sh "terraform ${params.ACTION} -auto-approve"
-#                   }
-#              }
-#         }
+
     }
 }
