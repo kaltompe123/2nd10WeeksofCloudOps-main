@@ -3,6 +3,17 @@ terraform {
     aws = {
         source = "hashicorp/aws"
         version = ">= 5.25.0"
+        
     }
   }
+
+backend "s3" {
+    bucket = "new-terraform-state-bucket-2026-1"
+    key    = "eks/terraform.tfstate"
+    region = "us-east-1"  
+    use_lockfile = true
 }
+  required_version = ">= 1.10"
+
+}
+
