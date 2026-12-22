@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: 114757333626.dkr.ecr.us-east-1.amazonaws.com/frontend:8
+        image: 336046628776.dkr.ecr.us-east-1.amazonaws.com/frontend:2
         ports:
         - containerPort: 80
       #  env:   # <-- Fixed indentation
