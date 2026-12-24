@@ -7,7 +7,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket = "new-terraform-state-bucket-2026-1"
+    bucket = "new-terraform-state-bucket-2026-12"
     key    = "ec2/terraform.tfstate"
     region = "us-east-1"
     use_lockfile = true 
