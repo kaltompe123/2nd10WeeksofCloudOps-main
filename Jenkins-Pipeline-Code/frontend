@@ -2,7 +2,7 @@ pipeline {
     agent any 
        
    environment {
-      AWS_PATH_FOR_ECR = "829108230149.dkr.ecr.us-east-1.amazonaws.com"          
+      AWS_PATH_FOR_ECR = "512151519206.dkr.ecr.us-east-1.amazonaws.com"          
     }
 
     stages {
